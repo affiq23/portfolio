@@ -1,97 +1,67 @@
+import type { Metadata } from "next";
+import { links } from "../data";
+
+export const metadata: Metadata = { title: "Contact" };
+
+const field =
+  "mt-2 block w-full rounded-lg border border-[#8a8a8a] bg-white px-4 py-3 text-base font-normal transition-colors hover:border-ink";
+
+const direct = [
+  { label: "Email", text: links.email, href: `mailto:${links.email}` },
+  { label: "LinkedIn", text: "Affiq Mohammed", href: links.linkedin },
+  { label: "GitHub", text: "affiq23", href: links.github },
+];
+
 export default function ContactPage() {
   return (
-    <div className="max-w-xl">
-      <div className="flex items-baseline gap-4 mb-5">
-        <span className="text-xs text-muted font-mono">04</span>
-        <h2 className="font-display font-bold text-4xl">Contact</h2>
-      </div>
-      <hr className="border-border mb-8" />
-
-      <p className="text-muted text-sm mb-8 leading-relaxed">
-        Feel free to reach out!
-      </p>
-
-      <form
-        action="https://formspree.io/f/mldbaqqd"
-        method="POST"
-        className="space-y-5"
-      >
+    <div className="wrap pb-16 pt-10 md:pb-24 md:pt-16">
+      <div className="grid gap-x-16 gap-y-12 md:grid-cols-[2fr_3fr]">
         <div>
-          <label htmlFor="name" className="block text-xs font-semibold tracking-widest uppercase text-muted mb-2">
-            Name
-          </label>
-          <input
-            type="text"
-            name="name"
-            id="name"
-            required
-            className="w-full border border-border rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:border-[#111] transition-colors"
-            placeholder="Your name"
-          />
+          <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
+            Contact
+          </h1>
+          <p className="mt-4 text-lg text-muted">Feel free to reach out!</p>
+          <dl className="mt-10 space-y-5">
+            {direct.map(({ label, text, href }) => (
+              <div key={label}>
+                <dt className="text-[15px] text-muted">{label}</dt>
+                <dd>
+                  <a
+                    href={href}
+                    className="link inline-block py-1 font-medium [overflow-wrap:anywhere]"
+                  >
+                    {text}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div>
-          <label htmlFor="email" className="block text-xs font-semibold tracking-widest uppercase text-muted mb-2">
-            Email
-          </label>
-          <input
-            type="email"
-            name="email"
-            id="email"
-            required
-            className="w-full border border-border rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:border-[#111] transition-colors"
-            placeholder="you@example.com"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="message" className="block text-xs font-semibold tracking-widest uppercase text-muted mb-2">
-            Message
-          </label>
-          <textarea
-            name="message"
-            id="message"
-            rows={5}
-            required
-            className="w-full border border-border rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:border-[#111] transition-colors resize-none"
-            placeholder="What's on your mind?"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="px-6 py-3 bg-[#111] text-white text-sm font-semibold rounded-full hover:bg-[#333] transition-colors"
+        <form
+          action="https://formspree.io/f/mldbaqqd"
+          method="POST"
+          className="space-y-6"
         >
-          Send Message
-        </button>
-      </form>
-
-      <div className="mt-12 pt-8 border-t border-border">
-        <p className="text-xs text-muted mb-4 uppercase tracking-widest font-semibold">Or reach out directly</p>
-        <div className="flex flex-col gap-2">
-          <a
-            href="mailto:affiqmohammed23@gmail.com"
-            className="text-sm hover:opacity-60 transition-opacity"
+          <label className="block font-medium">
+            Name
+            <input type="text" name="name" autoComplete="name" required className={field} />
+          </label>
+          <label className="block font-medium">
+            Email
+            <input type="email" name="email" autoComplete="email" required className={field} />
+          </label>
+          <label className="block font-medium">
+            Message
+            <textarea name="message" rows={6} required className={field} />
+          </label>
+          <button
+            type="submit"
+            className="h-12 rounded-full bg-ink px-6 font-medium text-white transition-colors hover:bg-accent"
           >
-            affiqem@gmail.com
-          </a>
-          <a
-            href="https://www.linkedin.com/in/affiq-mohammed-920bb0201/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm hover:opacity-60 transition-opacity"
-          >
-            linkedin
-          </a>
-          <a
-            href="https://github.com/affiq23"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm hover:opacity-60 transition-opacity"
-          >
-            github
-          </a>
-        </div>
+            Send message
+          </button>
+        </form>
       </div>
     </div>
   );

@@ -1,23 +1,54 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: var(--font-syne);
-  --font-body: var(--font-jakarta);
-  --color-bg: #F8FAFC;       /* Slate 50 - Crisp, cool off-white */
-  --color-border: #E2E8F0;   /* Slate 200 - Cool, light gray */
-  --color-muted: #64748B;    /* Slate 500 - Legible mid-gray */
-  --color-card: #FFFFFF;
-  --radius: 0.75rem;
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --color-ink: #121212;
+  --color-muted: #616161;
+  --color-line: #e4e4e4;
+  --color-accent: #1f45d8;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Label or date on the left, content on the right. */
+@utility split {
+  display: grid;
+  gap: 1rem 3rem;
+  @media (width >= 48rem) {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: #b5b5b5;
+  text-underline-offset: 0.3em;
+  transition: color 150ms, text-decoration-color 150ms;
+  &:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+}
+
+html {
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--color-bg);
-  color: #0F172A;            /* Slate 900 - Deep cool navy/gray */
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  background-color: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
