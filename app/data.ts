@@ -4,6 +4,39 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/affiq-mohammed-920bb0201/",
 };
 
+// Shown at the bottom of the homepage. Add or remove albums freely; an empty list hides the section.
+// For url: in Spotify, open the album, then Share > Copy album link.
+// For cover: visit https://open.spotify.com/oembed?url=<album link> and copy thumbnail_url.
+// Swapping 00001e02 for 0000b273 in that address gives the sharper 640px version.
+export type Album = { album: string; artist: string; url: string; cover: string };
+
+export const listening: Album[] = [
+  {
+    album: "A Lesson In Romantics",
+    artist: "Mayday Parade",
+    url: "https://open.spotify.com/album/0UtenXp3qVbWedKEaNRAp9",
+    cover: "https://i.scdn.co/image/ab67616d0000b273f7a58da348455480bf248fd5",
+  },
+  {
+    album: "F-1 Trillion",
+    artist: "Post Malone",
+    url: "https://open.spotify.com/album/4BbsHmXEghoPPevQjPnHXx",
+    cover: "https://i.scdn.co/image/ab67616d0000b27388208159b1b3c69eefdeb2e0",
+  },
+  {
+    album: "The Crux",
+    artist: "Djo",
+    url: "https://open.spotify.com/album/1xQGeKOIMZrPBUlDJuqZGQ",
+    cover: "https://i.scdn.co/image/ab67616d0000b273473ce335c7b34527271d668c",
+  },
+  {
+    album: "blink-182",
+    artist: "blink-182",
+    url: "https://open.spotify.com/album/4hBTxv4QRPePXCFcEI7Vjp",
+    cover: "https://i.scdn.co/image/ab67616d0000b2730538b48c180256e0bdd8363f",
+  },
+];
+
 export const skills = [
   {
     label: "Languages",

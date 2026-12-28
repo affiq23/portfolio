@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { skills } from "./data";
+import AlbumCarousel from "./components/album-carousel";
+import { listening, skills } from "./data";
 
 const facts = [
   {
@@ -21,7 +22,7 @@ const facts = [
 
 export default function Home() {
   return (
-    <div className="wrap">
+    <div className="wrap pb-12 md:pb-20">
       <section className="flex flex-col gap-8 pb-20 pt-8 md:flex-row md:items-center md:justify-between md:gap-12 md:pb-28 md:pt-20">
         <Image
           src="/affiq-portrait.jpg"
@@ -72,7 +73,7 @@ export default function Home() {
 
    
 
-      <section className="split border-t border-line pb-20 pt-8 md:pb-28">
+      <section className="split border-t border-line py-8">
         <h2 className="text-muted">Skills</h2>
         <div className="grid gap-10 sm:grid-cols-3 sm:gap-6">
           {skills.map((group) => (
@@ -96,6 +97,13 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {listening.length > 0 && (
+        <section className="split border-t border-line py-8">
+          <h2 className="text-muted">Listening to</h2>
+          <AlbumCarousel albums={listening} />
+        </section>
+      )}
     </div>
   );
 }
